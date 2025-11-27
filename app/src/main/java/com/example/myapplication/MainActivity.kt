@@ -31,6 +31,13 @@ class MainActivity : AppCompatActivity() {
             binding.tvCount.text = counter.toString()
             pref.saveCount(counter)
         }
+        counter = pref.getCount()
+        binding.tvCount.text = counter.toString()
+        binding.btnMinus.setOnClickListener {
+            counter--
+            binding.tvCount.text = counter.toString()
+            pref.saveCount(counter)
+        }
     }
 
 }
